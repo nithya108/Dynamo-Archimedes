@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1580: Dynamo Archimedes — Hydroelectric Physics Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar" aria-label="Dynamo Archimedes HUD">
+      <div class="brand">
+        <div class="dynamo-emblem" aria-hidden="true">⚙</div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>DYNAMO ARCHIMEDES</h1>
+            <span class="level-badge" id="levelBadge">LVL 1 / 4</span>
+          </div>
+          <span class="subtitle" id="levelSubtitle">The First Rotation (Easy)</span>
+        </div>
+      </div>
+
+      <div class="telemetry-group">
+        <div class="stat-pill">
+          <span class="stat-label">PUMP</span>
+          <span class="stat-value" id="hudPump">P1</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">SPEED</span>
+          <span class="stat-value" id="hudSpeed">0 rpm</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">ENERGY</span>
+          <div class="mini-bar"><div class="mini-fill energy-fill" id="energyFill"></div></div>
+          <span class="stat-value" id="hudEnergy">100%</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">TORQUE</span>
+          <span class="stat-value" id="hudTorque">0%</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">FOG</span>
+          <span class="stat-value" id="hudFog">0%</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">CISTERNS</span>
+          <span class="stat-value" id="hudCisterns">0 / 1</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">TIMER</span>
+          <span class="stat-value" id="hudTimer">01:00</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="incRotBtn" class="btn-dynamo" type="button">+Rot</button>
+        <button id="decRotBtn" class="btn-dynamo" type="button">-Rot</button>
+        <button id="revRotBtn" class="btn-dynamo" type="button">Rev</button>
+        <button id="counterBtn" class="btn-dynamo" type="button">Counter</button>
+        <button id="soundBtn" class="btn-dynamo" type="button">Sound: ON</button>
+        <button id="pauseBtn" class="btn-dynamo" type="button">Pause</button>
+        <button id="levelsBtn" class="btn-dynamo" type="button">Levels</button>
+        <button id="restartBtn" class="btn-dynamo" type="button">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-container">
+      <div class="canvas-frame">
+        <canvas id="gameCanvas" width="960" height="560" tabindex="0" aria-label="Dynamo Archimedes Canvas"></canvas>
+      </div>
+
+      <section id="menuOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+        <div class="card">
+          <h2 id="menuTitle">G1580: DYNAMO ARCHIMEDES</h2>
+          <p class="desc">Operate rotating Archimedes screw-pumps and flywheel-coil assemblies to lift water parcels into elevated cisterns.</p>
+          <ul class="instructions">
+            <li><kbd>A</kbd>/<kbd>D</kbd> or Click: Select pump &bull; <kbd>W</kbd>/<kbd>S</kbd>: Adjust rotation speed</li>
+            <li><kbd>Space</kbd>: Reverse rotation &bull; <kbd>E</kbd>: Boost / Ventilate fog &bull; <kbd>Shift</kbd>: Counter-rotate backspin</li>
+          </ul>
+          <div class="actions">
+            <button id="playBtn" class="btn-dynamo btn-primary" type="button">Play</button>
+            <button id="menuLevelsBtn" class="btn-dynamo" type="button">Select Level</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="levelSelectOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="levelsTitle">
+        <div class="card wide-card">
+          <div class="level-select-header">
+            <h2 id="levelsTitle">TURBINE CHAMBERS</h2>
+            <button id="closeLevelsBtn" class="btn-dynamo" type="button">Back</button>
+          </div>
+          <div id="levelCardsGrid" class="level-cards-grid"></div>
+        </div>
+      </section>
+
+      <section id="pauseOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <div class="card">
+          <h2 id="pauseTitle">TURBINE PAUSED</h2>
+          <p class="desc">Flywheel assemblies halted.</p>
+          <div class="actions">
+            <button id="resumeBtn" class="btn-dynamo btn-primary" type="button">Resume</button>
+            <button id="pauseRestartBtn" class="btn-dynamo" type="button">Restart</button>
+            <button id="pauseMenuBtn" class="btn-dynamo" type="button">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <div id="resultCard" class="card">
+          <h2 id="resultTitle">CISTERNS FILLED!</h2>
+          <p id="resultBody">Water transfer complete.</p>
+          <div class="actions">
+            <button id="nextLevelBtn" class="btn-dynamo btn-primary hidden" type="button">Next Level</button>
+            <button id="retryBtn" class="btn-dynamo" type="button">Restart</button>
+            <button id="resultMenuBtn" class="btn-dynamo" type="button">Main Menu</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
